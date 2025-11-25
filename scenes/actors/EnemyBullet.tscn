@@ -1,0 +1,60 @@
+[gd_scene load_steps=9 format=3 uid="uid://p1chy823xndv"]
+
+[ext_resource type="Script" uid="uid://d3kojbuimsfgm" path="res://scripts/EnemyBullet.gd" id="1_mfauj"]
+[ext_resource type="Texture2D" uid="uid://c33yhpfvm4hob" path="res://assets/art/flame_frames.png" id="2_mfauj"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mfauj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q3u7e"]
+atlas = ExtResource("2_mfauj")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_brev4"]
+atlas = ExtResource("2_mfauj")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pyw2w"]
+atlas = ExtResource("2_mfauj")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xuw40"]
+atlas = ExtResource("2_mfauj")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i6bw7"]
+animations = [{
+"frames": [{
+"duration": 2.11,
+"texture": SubResource("AtlasTexture_q3u7e")
+}, {
+"duration": 2.11,
+"texture": SubResource("AtlasTexture_brev4")
+}, {
+"duration": 2.11,
+"texture": SubResource("AtlasTexture_pyw2w")
+}, {
+"duration": 2.11,
+"texture": SubResource("AtlasTexture_xuw40")
+}],
+"loop": true,
+"name": &"flame",
+"speed": 15.0
+}]
+
+[node name="Area2D" type="Area2D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_mfauj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_mfauj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0.99999994, -19.999996)
+scale = Vector2(1.6640625, 1.4804688)
+sprite_frames = SubResource("SpriteFrames_i6bw7")
+animation = &"flame"
+frame_progress = 0.9564888
+flip_v = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

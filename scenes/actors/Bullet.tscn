@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://dxfjsen2lqhkt"]
+
+[ext_resource type="Script" uid="uid://b1rbgsek4ibfe" path="res://scripts/Bullet.gd" id="1_q7ssg"]
+[ext_resource type="Texture2D" uid="uid://b6lnodkfepl12" path="res://assets/art/Rock.png" id="2_13uct"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p3av5"]
+radius = 13.416408
+
+[node name="Bullet" type="Area2D"]
+collision_layer = 4
+collision_mask = 16
+script = ExtResource("1_q7ssg")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.375, 0.515625)
+texture = ExtResource("2_13uct")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_p3av5")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

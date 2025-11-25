@@ -1,0 +1,110 @@
+[gd_scene load_steps=18 format=3 uid="uid://c88pnd418mp37"]
+
+[ext_resource type="Script" uid="uid://bjatyvm84stv2" path="res://scripts/Boss.gd" id="1_biwiq"]
+[ext_resource type="Texture2D" uid="uid://c135erfwquc71" path="res://assets/art/flying_dragon-gold.png" id="2_xuqac"]
+[ext_resource type="Texture2D" uid="uid://c252gx03frnak" path="res://assets/art/frame0000.png" id="3_oyxve"]
+[ext_resource type="Texture2D" uid="uid://dxom863v1dl7b" path="res://assets/art/frame0001.png" id="4_eqawt"]
+[ext_resource type="Texture2D" uid="uid://cbunpc5vhluhi" path="res://assets/art/frame0002.png" id="5_c3dn1"]
+[ext_resource type="Texture2D" uid="uid://cddvbcj66665d" path="res://assets/art/frame0003.png" id="6_k0dk0"]
+[ext_resource type="Texture2D" uid="uid://uxxi2bbw4xnt" path="res://assets/art/frame0004.png" id="7_4wf2t"]
+[ext_resource type="Texture2D" uid="uid://dur556388kjif" path="res://assets/art/frame0005.png" id="8_ckqon"]
+[ext_resource type="Texture2D" uid="uid://bjx2jp1o3gsvi" path="res://assets/art/frame0006.png" id="9_2jwa0"]
+[ext_resource type="Texture2D" uid="uid://b43xsedx0so22" path="res://assets/art/frame0007.png" id="10_82pof"]
+[ext_resource type="Texture2D" uid="uid://c3bow2sgyk03p" path="res://assets/art/frame0008.png" id="11_huwfl"]
+[ext_resource type="Texture2D" uid="uid://hagkfgwskrw3" path="res://assets/art/frame0009.png" id="12_3e6tk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a5tst"]
+atlas = ExtResource("2_xuqac")
+region = Rect2(0, 128, 144, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b3rm5"]
+atlas = ExtResource("2_xuqac")
+region = Rect2(144, 128, 144, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_53ur3"]
+atlas = ExtResource("2_xuqac")
+region = Rect2(288, 128, 144, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mmggp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_oyxve")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_eqawt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_c3dn1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_k0dk0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_4wf2t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ckqon")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_2jwa0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_82pof")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_huwfl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_3e6tk")
+}],
+"loop": false,
+"name": &"blink",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 2.41,
+"texture": SubResource("AtlasTexture_a5tst")
+}, {
+"duration": 2.41,
+"texture": SubResource("AtlasTexture_b3rm5")
+}, {
+"duration": 2.41,
+"texture": SubResource("AtlasTexture_53ur3")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 15.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e4jif"]
+size = Vector2(208.5, 167)
+
+[node name="Boss" type="CharacterBody2D"]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_biwiq")
+top_offset = null
+bottom_offset = null
+base_speed = null
+
+[node name="Body" type="AnimatedSprite2D" parent="."]
+scale = Vector2(1.8921568, 1.8029785)
+sprite_frames = SubResource("SpriteFrames_mmggp")
+animation = &"blink"
+frame = 9
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-8.25, -24.5)
+shape = SubResource("RectangleShape2D_e4jif")
+
+[node name="ShootTimer" type="Timer" parent="."]
+wait_time = 2.1999999999999997
+autostart = true
+
+[node name="BlinkTimer" type="Timer" parent="."]
+wait_time = 2.0
+autostart = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]

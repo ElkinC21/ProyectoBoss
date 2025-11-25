@@ -1,0 +1,63 @@
+[gd_scene load_steps=9 format=3 uid="uid://ba62nibi43227"]
+
+[ext_resource type="Script" uid="uid://bd0nia4o1jrnq" path="res://scripts/GroundFlame.gd" id="1_aa8el"]
+[ext_resource type="Texture2D" uid="uid://bgv6drvsnbsy1" path="res://assets/art/llamas2.png" id="2_0q8gj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_no0nc"]
+atlas = ExtResource("2_0q8gj")
+region = Rect2(10, 0, 62, 53)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ajau"]
+atlas = ExtResource("2_0q8gj")
+region = Rect2(72, 0, 62, 53)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e2gpn"]
+atlas = ExtResource("2_0q8gj")
+region = Rect2(134, 0, 62, 53)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6i7w"]
+atlas = ExtResource("2_0q8gj")
+region = Rect2(196, 0, 62, 53)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_24qkr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_no0nc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ajau")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e2gpn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o6i7w")
+}],
+"loop": true,
+"name": &"flame",
+"speed": 15.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_we5t5"]
+size = Vector2(226, 56)
+
+[node name="GroundFlame" type="Area2D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_aa8el")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(82.5, -14.249998)
+scale = Vector2(3.66129, 1.5377358)
+sprite_frames = SubResource("SpriteFrames_24qkr")
+animation = &"flame"
+frame_progress = 0.9798292
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(84, -1)
+shape = SubResource("RectangleShape2D_we5t5")
+
+[node name="LifeTimer" type="Timer" parent="."]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
